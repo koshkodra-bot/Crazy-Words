@@ -1,0 +1,25 @@
+# Render Blueprint: legt den Web-Service automatisch an.
+# Render → New → Blueprint → dieses Repository wählen.
+services:
+  - type: web
+    name: crazy-words
+    runtime: node
+    plan: free # für Spielabende ohne Wartezeit: "starter"
+    buildCommand: npm ci && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_VERSION
+        value: 22
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: ADMIN_PASSWORD
+        sync: false # wird beim Anlegen abgefragt
+      - key: ANTHROPIC_API_KEY
+        sync: false # wird beim Anlegen abgefragt
+      - key: DATABASE_URL
+        sync: false # Postgres-Adresse (siehe README); leer = Daten gehen bei Neustart verloren
+      - key: DATABASE_SSL
+        value: "false"

@@ -1,0 +1,14 @@
+.home {
+  min-height: 100vh; display: flex; flex-direction: column; align-items: center; gap: 26px;
+  padding: clamp(32px, 7vh, 80px) 20px 40px; text-align: center;
+}
+.home-lead { max-width: 640px; font-size: clamp(18px, 2.2vw, 22px); font-weight: 700; }
+.home-example { font-size: 17px; opacity: 0.85; }
+.home-example b { color: var(--yellow); }
+.home-choose { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px; width: min(820px, 100%); margin-top: 10px; }
+.choice { display: grid; gap: 12px; justify-items: center; text-decoration: none; transition: transform 0.2s; }
+.choice:hover { transform: translateY(-4px) rotate(-0.6deg); }
+.choice h2 { font-size: 28px; }
+.choice p { color: var(--ink-soft); font-weight: 700; }
+.choice-icon { font-size: 46px; }
+.home-admin { opacity: 0.6; font-weight: 700; color: #fff; margin-top: 10px; }
